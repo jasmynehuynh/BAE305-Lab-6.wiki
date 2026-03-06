@@ -6,10 +6,21 @@ BY: Gretchen Wahoff, Emily Culver, and Jasmyne Huynh
 Date: 3/9/26
 
 ## Introduction
-
+The goal of this lab is to learn how an ultrasonic sensor works and to develop code that will start motors and stop them depending on what the ultrasonic sensor detects. Through out this lab, we constructed a circuit incoperating an ultrasonic sensor and two motors, we wrote and edited code to make our system function appropriately, and we learned how to debug code. The final outcome of this lab was a fully coded system that started and stopped motors depending on what the ultrasonic sensor detected.
 
 ## Methods/Tests
 
+For this lab to be conducted, the following items were used:
+
+Arduino IDE
+RedBoard
+Ultrasonic Sensor
+Two Motors
+Motor Driver
+
+### Part 1 - Learn to Listen
+
+In this part, we connected our ultrasonic sensor to the redboard and created code in Arduino IDE with the help from an example on Arduino to program it to read the distance of an object sitting in front of 
 
 ## Results
 
