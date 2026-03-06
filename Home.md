@@ -20,8 +20,50 @@ Motor Driver
 
 ### Part 1 - Learn to Listen
 
-In this part, we connected our ultrasonic sensor to the redboard and created code in Arduino IDE with the help from an example on Arduino to program it to read the distance of an object sitting in front of 
+In this part, we connected our ultrasonic sensor to the redboard and created code in Arduino IDE with the help from an example on Arduino to program it to read the distance of an object sitting in front of it. We used a ruler to test the resolution of the of the  sensing.
 
+The code we were provided is as follows:
+
+```cpp
+
+const int trigPin = 9;  // defines the pin trig is connected to
+const int echoPin = 10; // defines the pin echo is connected to
+
+float duration, distance;  // declares the floats as duration and distance this allows the length of the sound wave to be held to determine how far away an object is. 
+
+void setup() {  
+	pinMode(trigPin, OUTPUT);  // declares trig pin as an output
+	pinMode(echoPin, INPUT);  // declares echo pin as an input
+	Serial.begin(9600);  // begins serial communications.
+}  
+
+void loop() {  
+	digitalWrite(trigPin, LOW);  // sets the trig pin low
+	delayMicroseconds(2);  
+	digitalWrite(trigPin, HIGH);  // sets the trig pin high and sends out a sonic burst from the transmitter to bounce off an object and go back to the reciever.
+	delayMicroseconds(10);  
+	digitalWrite(trigPin, LOW);  
+
+duration = pulseIn(echoPin, HIGH);  // times between each state that is put in, echoPin and HIGH and stops when it hits one or the other.
+
+distance = (duration*.0343)/2; // uses the speed of sound to help calculate the distance.
+
+ 	Serial.print("Distance: ");  // prints the results of the reading to the monitor.
+	Serial.println(distance);  
+	delay(100);  
+}  
+
+```
+
+
+
+### Part 2 - Move it
+
+In this part, we moved the ultrasonic sensor to the front of the breadboard and then attached a motor controller and two motors to the circuit. We did not include the sliding switch shown in Figure 3 of our lab document. Once our wiring was complete, we used the test code from the lab document to make sure our wiring was correct, and that our motors functioned properly.
+
+Once we verified our motors worked properly, and our wiring was correct, we then modified code to allow us to send commands to move both motors slow, medium, and fast. Once this code was modified, we determined the minimum speed that the motors run. 
+
+Finally, we added code to the program to make the motors move forward, backward, left, and right at any speed and incorperated the distance sensor making the robot stop when it got a distance of less than 10 centimeters away from an object. 
 ## Results
 
 ```cpp
