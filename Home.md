@@ -460,12 +460,13 @@ We found the minimum speed to move our motors was an input of 23. Arduino runs o
 
 ## Discussion
 
-This lab built upon the knowledge we gained in previous labs, such as analog-to-digital conversions, PWM, and coding. It also provided useful insight on sensors and actuators in a system. 
+This lab built upon the knowledge we gained in previous labs, such as analog-to-digital conversions, PWM, and coding. It also provided useful insight into sensors and actuators in a system. 
 
-When testing our sensors' accuracy, we can also see how large differences between theotetical resolution and real-world precision can be. Although the sensor we had could have theoretically displayed 0.01cm changes, we saw that the smallest accurately detected change was closer to 0.03 mm. We also saw that even for a larger movement of 1cm, the sensor had a very large error in detecting the distance accurately. This is why it is important to include ranges and factors of safety when engineering. 
+When testing our sensors accuracy, we can also see how large the differences between theoretical resolution and real-world precision can be. Although the sensor we had could have theoretically displayed 0.01 cm changes, we saw that the smallest accurately detected change was closer to 0.03 cm. We also saw that even for a larger movement of 1 cm, the sensor had a very large error in detecting the distance accurately. This is why it is important to include ranges and factors of safety when engineering. 
 
 We also learned important skills for system integrations. By initially creating a code for just the sensor and then having to integrate it into the code for the motors, we learned that while something may be simple on its own, it can be much more difficult to get it to work correctly with other components. 
 
+
 ## Conclusion
 
-This lab introduced us to fundamental concepts of sensing and mobility in circuits. We saw how sensors may face limitations, and so that should be considered when utilizing them in future engineering projects. We program an ultrasonic sensor for distance measurement and an H-Bridge component for motor control. By integrating these pieces, we developed new and important skills for coding, system intergration and problem solving. Theses hands on building and integrating skills as well as problem solving capabilities will be useful for any engineering job we decide to pursue in the future. 
+This lab introduced us to fundamental concepts of sensing and mobility in circuits. We saw how sensors may face limitations, and so that should be considered when utilizing them in future engineering projects. We program an ultrasonic sensor for distance measurement and an H-Bridge component for motor control. By integrating these pieces, we developed new and important skills for coding, system intergration and problem solving. Theses hands on building and integrating skills, as well as problem-solving capabilities, will be useful for any engineering project we decide to pursue in the future. On top of this, the world is becoming increasingly electronic, so the capabilities to build circuits, integrate components, and decipher code are more valuable than ever before. 
