@@ -8,21 +8,21 @@ BY: Gretchen Wahoff, Emily Culver, and Jasmyne Huynh
 Date: 3/9/26
 
 ## Introduction
-The goal of this lab is to learn how an ultrasonic sensor works and to develop code that will start motors and stop them depending on what the ultrasonic sensor detects. Through out this lab, we constructed a circuit incoperating an ultrasonic sensor and two motors, we wrote and edited code to make our system function appropriately, and we learned how to debug code. The final outcome of this lab was a fully coded system that started and stopped motors depending on what the ultrasonic sensor detected.
+The goal of this lab was to introduce an ultrasonic sensor and to develop our coding and circuit-building abilities. To conduct this lab, we constructed circuits, we wrote and edited code to make our system function appropriately, and we practiced debugging code. We utilized the ultrasonic sensor, actuators (the motors), and an H-Bridge to operate the motors through Arduino. The outcome of this lab was a system that could receive a serial input and convert it to an output to the system to run the motors until the ultrasonic sensor was within 10 cm of an object. This method to prevent collisions is similar to the system in some cars. 
 
 ## Methods/Tests
 
 For this lab to be conducted, the following items were used:
 
-Arduino IDE
-RedBoard
-Ultrasonic Sensor
-Two Motors
-Motor Driver
+* Arduino IDE
+* RedBoard
+* Ultrasonic Sensor
+* Two Motors
+* Motor Driver
 
 ### Part 1 - Learn to Listen
 
-In this part, we connected our ultrasonic sensor to the redboard and created code in Arduino IDE with the help from an example on Arduino to program it to read the distance of an object sitting in front of it. We used a ruler to test the resolution of the of the  sensing.
+Our initial goal for this lab was to understand the ultrasonic sensor. To achieve this, we connected our ultrasonic sensor to the redboard and created code in Arduino IDE (with the help of an example on Arduino) to program it to read the distance of an object sitting in front of it. We used a ruler to test the resolution of the sensing.
 
 The code we were provided is as follows:
 
@@ -61,7 +61,7 @@ distance = (duration*.0343)/2; // uses the speed of sound to help calculate the 
 
 ### Part 2 - Move it
 
-In this part, we moved the ultrasonic sensor to the front of the breadboard and then attached a motor controller and two motors to the circuit. We did not include the sliding switch shown in Figure 3 of our lab document. Once our wiring was complete, we used the test code from the lab document to make sure our wiring was correct, and that our motors functioned properly. The test code we used is shown below.
+Now that we could successfully use the ultrasonic sensor, we moved on to incorporating it into a more complex circuit. We moved the ultrasonic sensor to the front of the breadboard and then attached a motor controller and two motors to the circuit. We did not include the sliding switch shown in Figure 3 of our lab document. Once our wiring was complete, we used the test code from the lab document to make sure our wiring was correct and that our motors functioned properly. The test code we used is shown below.
 
 
 ```cpp
@@ -227,9 +227,12 @@ void leftMotor(int motorSpeed)                        //function for driving the
 }
 ```
 
-Once we verified our motors worked properly, and our wiring was correct, we then modified code to allow us to send commands to move both motors slow, medium, and fast. Once this code was modified, we determined the minimum speed that the motors run. 
+Once we verified our motors worked properly and our wiring was correct, we then modified the code to allow us to send commands to move both motors at different speeds. Once this code was modified, we determined the minimum speed that would move the motor. 
 
-Finally, we added code to the program to make the motors move forward, backward, left, and right at any speed and incorperated the distance sensor making the robot stop when it got a distance of less than 10 centimeters away from an object. 
+Finally, we added code to the program to make the motors move forward, backward, left, and right at any speed and incorporated the distance sensor, making the robot stop when it got a distance of less than 10 centimeters away from an object. 
+
+The code achieved this by receiving a string command, converting the first section to a speed, and running through a decision tree to decide which direction to move in, or if it should stop the motors due to a distance < 10cm.
+
 ## Results
 
 ```cpp
@@ -427,8 +430,42 @@ void leftMotor(int motorSpeed)                        //function for driving the
 }
 ```
 
+We had to alter the received code because we did not build our circuit with a switch. We also altered it from running at a constant 200 speed to the user being able to choose a speed between the max and min speeds (23-255). We also had to merge the code from our ultrasonic sensor alone circuit, to be able to function inside the same loop as the serial input. The final code allowed for Forward, Backwards, Left, Right, and to stop completely (F, B, L, R, X).
+
+Due to our team's joint deficiency in coding abilities, we required a lot of trial and error for us to get the code to function properly. We reviewed the concept of decision trees and referenced other codes with goals similar to ours in order to manipulate our own code for our goals. 
+
+* **What is the resolution of this sensing system?**
+
+“Sensor resolution refers to the smallest incremental change in the input stimulus that a sensor can detect and express in its output signal.” 
+
+Our code is written to read cm/microseconds, and it displays to two decimal places, so hypothetically, the smallest change it can detect is in 100 micrometers. In reality, we found that the sensor can only detect changes greater than 3 mm.  
+
+* **Try to move your obstacle by a millimeter and determine qualitatively how precise it is**
+
+To determine how qualitatively precise our sensor was, we moved an object away from the device by one centimeter five times and recorded the sensor's measured change. The results are displayed below. 
+
+Test | Change detected
+-- | --
+1 | 0.96 cm change
+2 | 0.32 cm change
+3 | 0.97 cm change
+4 | 0.65 cm change
+5 | 0.64 cm change
+
+For a real change of 1 cm, the sensor detected an average of 0.708 cm. This is more than a 20% error, which means that our sensor is not very precise. 
+
+* **What is the minimum speed number for the motors to move forward?**
+
+We found the minimum speed to move our motors was an input of 23. Arduino runs on an 8-bit resolution for PWM. Since the motors are connected to a PWM pin, the max output is 255.
 
 ## Discussion
 
+This lab built upon the knowledge we gained in previous labs, such as analog-to-digital conversions, PWM, and coding. It also provided useful insight on sensors and actuators in a system. 
+
+When testing our sensors' accuracy, we can also see how large differences between theotetical resolution and real-world precision can be. Although the sensor we had could have theoretically displayed 0.01cm changes, we saw that the smallest accurately detected change was closer to 0.03 mm. We also saw that even for a larger movement of 1cm, the sensor had a very large error in detecting the distance accurately. This is why it is important to include ranges and factors of safety when engineering. 
+
+We also learned important skills for system integrations. By initially creating a code for just the sensor and then having to integrate it into the code for the motors, we learned that while something may be simple on its own, it can be much more difficult to get it to work correctly with other components. 
 
 ## Conclusion
+
+This lab introduced us to fundamental concepts of sensing and mobility in circuits. We saw how sensors may face limitations, and so that should be considered when utilizing them in future engineering projects. We program an ultrasonic sensor for distance measurement and an H-Bridge component for motor control. By integrating these pieces, we developed new and important skills for coding, system intergration and problem solving. Theses hands on building and integrating skills as well as problem solving capabilities will be useful for any engineering job we decide to pursue in the future. 
