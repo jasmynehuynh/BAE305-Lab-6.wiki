@@ -432,11 +432,13 @@ void leftMotor(int motorSpeed)                        //function for driving the
 
 We had to alter the received code because we did not build our circuit with a switch. We also altered it from running at a constant 200 speed to the user being able to choose a speed between the max and min speeds (23-255). We also had to merge the code from our ultrasonic sensor alone circuit, to be able to function inside the same loop as the serial input. The final code allowed for Forward, Backwards, Left, Right, and to stop completely (F, B, L, R, X).
 
-Due to our team's joint deficiency in coding abilities, we required a lot of trial and error for us to get the code to function properly. We reviewed the concept of decision trees and referenced other codes with goals similar to ours in order to manipulate our own code for our goals. 
+For part 1, there was initially some trouble getting the sensor to read accurately. It was found the difficulties lied within the positive terminal of the breadboard, switching the wire connecting the positive terminal solved the issue. We also found difficulties initially when reading the the distance from the sensor, but it was due to the "wall" not being a flat surface. Since we were not using a flat object for the waves to bounce off of, the sensor was reading inaccurate distances. Changing the "wall" to a box with flat edges solved any issues.
+
+Due to our team's joint deficiency in coding abilities, we required a lot of trial and error during part 2 to get the code to function properly. We reviewed the concept of decision trees and referenced other codes with goals similar to ours in order to manipulate our own code for our goals. 
 
 * **What is the resolution of this sensing system?**
 
-“Sensor resolution refers to the smallest incremental change in the input stimulus that a sensor can detect and express in its output signal.” 
+“Sensor resolution refers to the smallest incremental change in the input stimulus that a sensor can detect and express in its output signal." 
 
 Our code is written to read cm/microseconds, and it displays to two decimal places, so hypothetically, the smallest change it can detect is in 100 micrometers. In reality, we found that the sensor can only detect changes greater than 3 mm.  
 
@@ -464,7 +466,9 @@ This lab built upon the knowledge we gained in previous labs, such as analog-to-
 
 When testing our sensors accuracy, we can also see how large the differences between theoretical resolution and real-world precision can be. Although the sensor we had could have theoretically displayed 0.01 cm changes, we saw that the smallest accurately detected change was closer to 0.03 cm. We also saw that even for a larger movement of 1 cm, the sensor had a very large error in detecting the distance accurately. This is why it is important to include ranges and factors of safety when engineering. 
 
-We also learned important skills for system integrations. By initially creating a code for just the sensor and then having to integrate it into the code for the motors, we learned that while something may be simple on its own, it can be much more difficult to get it to work correctly with other components. 
+It was also observed that there is importance in materials being used. For instance, when testing the distance in the sensor, using a tilted wall versus using a straight wall. Realizing the difference in results being produced leads to less difficulties and more accurate results.
+
+We also learned important skills for system integrations. By initially creating a code for just the sensor and then having to integrate it into the code for the motors, we learned that while something may be simple on its own, it can be much more difficult to get it to work correctly with other components. Also, how to take code written for one task and manipulating it to give a different desired outcome. Along with this, the importance of annotations in code. The team spent a decent amount of added time trying to understand what a portion of code actually did. With added annotations we are able to give ourselves and other users the ability to quickly read and understand the goal.
 
 
 ## Conclusion
