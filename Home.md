@@ -438,7 +438,7 @@ Due to our team's joint deficiency in coding abilities, we required a lot of tri
 
 * **What is the resolution of this sensing system?**
 
-“Sensor resolution refers to the smallest incremental change in the input stimulus that a sensor can detect and express in its output signal." 
+“Sensor resolution refers to the smallest incremental change in the input stimulus that a sensor can detect and express in its output signal," (SparkFun Electronics).
 
 Our code is written to read cm/microseconds, and it displays to two decimal places, so hypothetically, the smallest change it can detect is in 100 micrometers. In reality, we found that the sensor can only detect changes greater than 3 mm.  
 
